@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Учебный проект по контейнеризации веб-сайта с Docker и Nginx.">
+<meta name="theme-color" content="#101827"><title>ContainerLab — контейнеризация веб-проекта</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header"><a class="brand" href="#top"><span class="brand-mark">▣</span> Container<span>Lab</span></a><button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">Меню</button><nav id="mainNav" class="nav"><a href="#concepts">Понятия</a><a href="#workflow">Процесс</a><a href="#architecture">Архитектура</a><a href="#check">Проверка</a></nav></header>
+<main id="top">
+<section class="hero wrap"><div class="hero-copy"><p class="eyebrow"><span class="pulse"></span> DEVOPS / ПРАКТИЧЕСКИЙ ПРОЕКТ</p><h1>От исходного кода<br><em>до работающего</em><br>контейнера.</h1><p class="lead">Наглядный учебный стенд показывает, как упаковать статический веб-сайт в Docker-образ, запустить его в контейнере и проверить доступность через браузер.</p><div class="hero-actions"><a class="btn primary" href="#workflow">Посмотреть процесс <span>↗</span></a><a class="btn secondary" href="#concepts">Изучить понятия</a></div><div class="hero-meta"><span><b>01</b> Подготовка</span><span><b>02</b> Сборка</span><span><b>03</b> Проверка</span></div></div>
+<div class="terminal-card"><div class="terminal-top"><div class="dots"><i></i><i></i><i></i></div><span>terminal — bash</span><span class="terminal-live">● LIVE DEMO</span></div><div class="terminal-body"><p class="muted"># Собираем образ</p><p><b class="prompt">$</b> docker build -t web-demo .</p><p class="success">✓ Successfully built web-demo</p><p class="muted gap-top"># Запускаем контейнер</p><p><b class="prompt">$</b> docker run --rm -p 8080:80 web-demo</p><p class="success">✓ Nginx слушает порт 80</p><div class="terminal-url"><span>LOCALHOST</span><b>http://localhost:8080</b><span class="status">ДОСТУПЕН</span></div></div></div></section>
+<section class="stats wrap"><div><strong>1</strong><span>Dockerfile</span></div><div><strong>80</strong><span>Порт внутри</span></div><div><strong>8080</strong><span>Порт хоста</span></div><div><strong>nginx</strong><span>Веб-сервер</span></div></section>
+<section class="section wrap" id="concepts"><div class="section-heading"><div><p class="eyebrow">ОСНОВНЫЕ ПОНЯТИЯ</p><h2>Пять элементов<br>одной системы.</h2></div><p class="section-note">Каждый компонент выполняет отдельную задачу. Вместе они обеспечивают воспроизводимый запуск веб-проекта на разных компьютерах.</p></div><div class="concept-grid">
+<article class="concept"><span class="num">01 / BUILD</span><div class="concept-icon">⌘</div><h3>Dockerfile</h3><p>Текстовая инструкция, по которой Docker создаёт образ приложения.</p></article>
+<article class="concept"><span class="num">02 / TEMPLATE</span><div class="concept-icon">▧</div><h3>Образ</h3><p>Неизменяемый шаблон с веб-сервером и файлами сайта.</p></article>
+<article class="concept"><span class="num">03 / RUN</span><div class="concept-icon">▶</div><h3>Контейнер</h3><p>Запущенный экземпляр образа, изолированная среда выполнения.</p></article>
+<article class="concept"><span class="num">04 / NETWORK</span><div class="concept-icon">⇄</div><h3>Порты</h3><p>Связывают порт 8080 компьютера с портом 80 внутри контейнера.</p></article>
+<article class="concept"><span class="num">05 / CONTEXT</span><div class="concept-icon">⊘</div><h3>.dockerignore</h3><p>Исключает Git-данные, зависимости и секреты из контекста сборки.</p></article>
+</div></section>
+<section class="workflow-section" id="workflow"><div class="wrap section"><div class="section-heading"><div><p class="eyebrow">ПОСЛЕДОВАТЕЛЬНОСТЬ</p><h2>Сборка — по шагам.</h2></div><p class="section-note">Команды выполняются из корневой папки проекта. После каждого шага можно проверить результат и перейти дальше.</p></div><div class="steps">
+<article class="step"><span class="step-index">01</span><div><h3>Подготовить файлы</h3><p>Проверить index.html, стили и скрипты. Добавить Dockerfile и .dockerignore.</p><code>ls -la</code></div><span class="step-state">ГОТОВО К СБОРКЕ</span></article>
+<article class="step"><span class="step-index">02</span><div><h3>Создать Docker-образ</h3><p>Docker читает инструкцию, загружает базовый образ Nginx и копирует сайт.</p><code>docker build -t web-demo .</code></div><span class="step-state">ОБРАЗ СОЗДАН</span></article>
+<article class="step"><span class="step-index">03</span><div><h3>Запустить контейнер</h3><p>Публикуем порт контейнера 80 на порт компьютера 8080.</p><code>docker run --rm -p 8080:80 web-demo</code></div><span class="step-state">КОНТЕЙНЕР РАБОТАЕТ</span></article>
+<article class="step"><span class="step-index">04</span><div><h3>Проверить сайт</h3><p>Открыть адрес в браузере, убедиться в загрузке страницы и работе навигации.</p><code>http://localhost:8080</code></div><span class="step-state">ПРОВЕРКА</span></article>
+</div></div></section>
+<section class="section wrap" id="architecture"><div class="section-heading"><div><p class="eyebrow">СХЕМА РАЗВЁРТЫВАНИЯ</p><h2>Путь запроса.</h2></div><p class="section-note">Браузер обращается к компьютеру на опубликованный порт. Docker перенаправляет запрос в Nginx, который отдаёт статические файлы.</p></div><div class="architecture">
+<div class="arch-node"><span>01 / CLIENT</span><div class="arch-symbol">◉</div><b>Браузер</b><small>Пользовательский запрос</small></div><div class="connector"><span>HTTP :8080</span><i>→</i></div><div class="arch-node highlight"><span>02 / DOCKER</span><div class="arch-symbol">▣</div><b>Контейнер</b><small>Проброс 8080 : 80</small></div><div class="connector"><span>PORT :80</span><i>→</i></div><div class="arch-node"><span>03 / SERVER</span><div class="arch-symbol">⌁</div><b>Nginx</b><small>Раздача HTML / CSS / JS</small></div></div><div class="code-panel"><div class="code-title"><span>Dockerfile</span><span>КОНФИГУРАЦИЯ</span></div><pre><code>FROM nginx:alpine
+COPY . /usr/share/nginx/html/
+EXPOSE 80</code></pre></div></section>
+<section class="check-section" id="check"><div class="wrap check-inner"><div><p class="eyebrow">КОНТРОЛЬ РЕЗУЛЬТАТА</p><h2>Проверяем не только запуск,<br>но и сам сайт.</h2><p class="section-note">Отметьте пункты после выполнения проверки. Состояние списка сохраняется только на время открытой страницы.</p></div><div class="checklist" id="checklist">
+<label><input type="checkbox"><span><b>Образ собран без ошибок</b><small>Команда docker build завершилась успешно</small></span></label>
+<label><input type="checkbox"><span><b>Контейнер запущен</b><small>Порт 8080 опубликован на порт 80</small></span></label>
+<label><input type="checkbox"><span><b>Страница открывается</b><small>Главная страница доступна в браузере</small></span></label>
+<label><input type="checkbox"><span><b>Навигация работает</b><small>Ссылки ведут к нужным разделам</small></span></label>
+<div class="progress"><div id="progressBar"></div></div><p id="progressText">Выполнено: 0 из 4</p></div></div></section>
+</main><footer class="footer"><div class="wrap footer-inner"><a class="brand" href="#top"><span class="brand-mark">▣</span> Container<span>Lab</span></a><p>Учебный проект по контейнеризации веб-приложений.</p><a href="#top">Наверх ↑</a></div></footer>
+<script src="app.js"></script></body></html>
